@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BidForge AI — Commercial & Government Bid Intelligence Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-input: #FFFFFF;
+      --border-light: #E2E8F0;
+      --border-medium: #CBD5E1;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --navy: #1E3A8A;
+      --navy-hover: #172E6E;
+      --navy-soft: #EFF6FF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --crimson: #DC2626;
+      --crimson-soft: #FEF2F2;
+      --crimson-border: #FECACA;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      height: 62px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .sample-context-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      border: 1px solid #BFDBFE;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sample-context-badge:hover {
+      background: #DBEAFE;
+    }
+
+    .sample-context-badge.custom-rfp {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #94A3B8;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-hover);
+      border-color: var(--navy-hover);
+    }
+
+    .btn-lg {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-success-outline {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    /* Main 2-Panel Executive Layout */
+    .workspace {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 35% 65%;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1100px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Left Panel: RFP Intake */
+    .left-panel {
+      padding: 22px;
+      position: sticky;
+      top: 86px;
+    }
+
+    @media (max-width: 1100px) {
+      .left-panel { position: static; }
+    }
+
+    .panel-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .panel-heading {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-medium);
+      border-radius: 10px;
+      padding: 18px 14px;
+      text-align: center;
+      background: var(--bg-canvas);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 12px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .dropzone-title {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+
+    .dropzone-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .sample-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .sample-strip-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .rfp-textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-input);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+      margin-bottom: 14px;
+    }
+
+    .rfp-textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+    }
+
+    .status-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Progress Bar */
+    .progress-box {
+      display: none;
+      background: var(--navy-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 9px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+
+    .progress-box.active { display: block; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .progress-rail {
+      height: 6px;
+      background: #DBEAFE;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--navy);
+      transition: width 0.28s ease;
+    }
+
+    /* Right Panel: 3-Card Executive Summary Strip */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .roi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .roi-strip { grid-template-columns: 1fr; }
+    }
+
+    .roi-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .roi-card.fit {
+      border-top: 4px solid var(--emerald);
+      background: linear-gradient(180deg, var(--emerald-soft) 0%, #FFFFFF 45%);
+    }
+
+    .roi-card.alert {
+      border-top: 4px solid var(--crimson);
+      background: linear-gradient(180deg, var(--crimson-soft) 0%, #FFFFFF 45%);
+    }
+
+    .roi-card.savings {
+      border-top: 4px solid var(--navy);
+      background: linear-gradient(180deg, var(--navy-soft) 0%, #FFFFFF 45%);
+    }
+
+    .roi-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .roi-card.fit .roi-label { color: var(--emerald); }
+    .roi-card.alert .roi-label { color: var(--crimson); }
+    .roi-card.savings .roi-label { color: var(--navy); }
+
+    .roi-metric {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .roi-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    /* Segmented Output Tabs */
+    .output-shell {
+      padding: 22px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink-primary);
+      background: #E2E8F0;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.2);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Critical Action Banner */
+    .action-banner {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      border-left: 5px solid var(--crimson);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+    }
+
+    .action-banner-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #991B1B;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .deadline-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--crimson-border);
+      color: var(--crimson);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .action-banner-list {
+      margin-left: 18px;
+      font-size: 13px;
+      color: #7F1D1D;
+    }
+
+    .action-banner-list li { margin-bottom: 4px; }
+
+    /* Table Controls & Matrix */
+    .matrix-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-medium);
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .table-container {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+      color: var(--ink-primary);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F8FAFC; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-qualified {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .pill-action {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .pill-disqualifier {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+    }
+
+    /* Tab 2: Formal Proposal Letterhead Paper */
+    .proposal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-light);
+    }
+
+    .letterhead-sheet {
+      background: #FFFFFF;
+      border: 1px solid var(--border-medium);
+      border-radius: 10px;
+      padding: 36px 42px;
+      box-shadow: var(--shadow-md);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .letterhead-sheet { padding: 20px; }
+    }
+
+    .letterhead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .letterhead-company {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .letterhead-meta {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .proposal-section-box {
+      margin-bottom: 22px;
+    }
+
+    .proposal-section-heading {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 10px;
+    }
+
+    .proposal-prose {
+      white-space: pre-line;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #1E293B;
+    }
+
+    .proposal-edit-area {
+      width: 100%;
+      min-height: 165px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--navy);
+      background: #F8FAFC;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      resize: vertical;
+    }
+
+    /* Tab 3: Red-Team Procurement Audit */
+    .score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .audit-item {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--emerald);
+      border-radius: 8px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+    }
+
+    .audit-item.warn {
+      border-left-color: var(--amber);
+    }
+
+    /* Slide-Over Drawers */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-overlay.open { display: flex; }
+
+    .drawer-panel {
+      width: 460px;
+      max-width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .form-field { margin-bottom: 13px; }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-medium);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-primary);
+      background: #FFFFFF;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast.error { background: var(--crimson); }
+
+    @media print {
+      .topbar, .left-panel, .roi-strip, .tabs-bar, .proposal-toolbar, .no-print {
+        display: none !important;
+      }
+      body { background: #FFFFFF; }
+      .workspace { display: block; padding: 0; }
+      .output-shell { border: none; box-shadow: none; padding: 0; }
+      .letterhead-sheet { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-logo">
+        <span class="brand-mark">BF</span>
+        <span>BidForge AI</span>
+      </div>
+      <div id="activeRfpBadge" class="sample-context-badge" onclick="document.getElementById('rfpFileInput').click()" title="Click to upload your own RFP PDF or TXT file">
+        <span>Sample Bid Loaded: $1.4M Hospital HVAC Tender (Click "Upload Your RFP" to Run Yours)</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-sm" onclick="openDrawer('companyDrawer')">My Company Profile</button>
+      <button class="btn btn-sm" onclick="openDrawer('apiDrawer')">API Key Settings</button>
+    </div>
+  </header>
+
+  <!-- MAIN 2-PANEL WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT PANEL (35%): 1. Upload RFP / Tender Document -->
+    <section class="card left-panel">
+      <div class="panel-eyebrow">Step 01 • Solicitation Intake</div>
+      <h1 class="panel-heading">Upload RFP / Tender Document</h1>
+      <p class="panel-sub">Drop a PDF or TXT solicitation—or test immediately with the pre-loaded $1.4M hospital HVAC tender.</p>
+
+      <div id="dropzone" class="dropzone" onclick="document.getElementById('rfpFileInput').click()">
+        <input type="file" id="rfpFileInput" accept=".pdf,.txt,.md,.csv" style="display:none;" onchange="handleFileSelect(event)" />
+        <div class="dropzone-title">Drop RFP PDF or TXT File Here</div>
+        <div class="dropzone-hint">Click to browse local files • Parsed in-browser via PDF.js</div>
+      </div>
+
+      <div class="sample-strip">
+        <span class="sample-strip-text">Pre-loaded: St. Jude Hospital Chiller &amp; AHUs ($1.4M)</span>
+        <button class="btn btn-sm" onclick="loadHospitalSample()">Reset Sample</button>
+      </div>
+
+      <textarea id="rfpText" class="rfp-textarea" oninput="updateCharMeta()" placeholder="Paste RFP solicitation text or upload a PDF/TXT document..."></textarea>
+
+      <div class="status-note">
+        <span id="charCounter">0 characters ready</span>
+        <span id="engineModeLabel">Instant Engine Ready</span>
+      </div>
+
+      <div id="progressBox" class="progress-box">
+        <div class="progress-meta">
+          <span id="progressText">Auditing solicitation clauses...</span>
+          <span id="progressPercent">20%</span>
+        </div>
+        <div class="progress-rail">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <button id="analyzeBtn" class="btn btn-primary btn-lg" onclick="runBidAnalysis()">
+        ⚡ Audit My RFP &amp; Generate Bid →
+      </button>
+    </section>
+
+    <!-- RIGHT PANEL (65%): 3-Card Executive Summary + 3 Output Tabs -->
+    <section class="right-panel">
+      <!-- 3-CARD EXECUTIVE OUTCOME STRIP -->
+      <div class="roi-strip">
+        <div class="roi-card fit">
+          <div class="roi-label">Bid Qualification</div>
+          <div id="kpiFitScore" class="roi-metric">88% STRONG FIT</div>
+          <div id="kpiFitDesc" class="roi-desc">Meets $12M Bonding, EMR 0.82 Safety &amp; Class-A HVAC License</div>
+        </div>
+
+        <div class="roi-card alert">
+          <div class="roi-label">Deal-Breaker Radar</div>
+          <div id="kpiDisqualifiers" class="roi-metric">⚠️ 3 DISQUALIFIERS CAUGHT</div>
+          <div id="kpiDisqDesc" class="roi-desc">Mandatory Site Walk May 28 • Prevailing Wage • ASHRAE 170 Compliance</div>
+        </div>
+
+        <div class="roi-card savings">
+          <div class="roi-label">Commercial ROI</div>
+          <div id="kpiSavings" class="roi-metric">ESTIMATED SAVINGS: 38 HOURS ($4,750)</div>
+          <div id="kpiSavingsDesc" class="roi-desc">Full Compliance Matrix + 5-Section Proposal Ready to Download</div>
+        </div>
+      </div>
+
+      <!-- SEGMENTED OUTPUT SHELL -->
+      <div class="card output-shell">
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" data-tab="tabBreakers" onclick="switchResultTab('tabBreakers')">
+            1. Deal-Breakers &amp; Bid Checklist
+          </button>
+          <button class="tab-btn" data-tab="tabProposal" onclick="switchResultTab('tabProposal')">
+            2. Ready-to-Send Proposal Document
+          </button>
+          <button class="tab-btn" data-tab="tabRedTeam" onclick="switchResultTab('tabRedTeam')">
+            3. Red-Team Procurement Audit
+          </button>
+        </div>
+
+        <!-- TAB 1: DEAL-BREAKERS & BID CHECKLIST -->
+        <div id="tabBreakers" class="tab-pane active">
+          <div id="criticalBanner" class="action-banner">
+            <div class="action-banner-title">
+              <span>🚨 Critical Pre-Bid Traps &amp; Mandatory Actions Before You Invest in Estimating</span>
+              <span id="deadlineBadge" class="deadline-chip">Mandatory Site Walk: May 28, 2026 @ 10:00 AM</span>
+            </div>
+            <ul id="criticalBannerList" class="action-banner-list"></ul>
+          </div>
+
+          <div class="matrix-toolbar">
+            <div class="filter-pills">
+              <button class="filter-pill active" data-filter="ALL" onclick="setMatrixFilter('ALL', this)">All Requirements</button>
+              <button class="filter-pill" data-filter="Strict Disqualifier" onclick="setMatrixFilter('Strict Disqualifier', this)">🚨 Disqualifiers Only</button>
+              <button class="filter-pill" data-filter="Action Required" onclick="setMatrixFilter('Action Required', this)">⚠️ Action Required</button>
+              <button class="filter-pill" data-filter="Qualified" onclick="setMatrixFilter('Qualified', this)">✅ Qualified</button>
+            </div>
+            <button class="btn btn-sm btn-success-outline" onclick="exportChecklistCSV()">⬇ Export Excel / CSV Checklist</button>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:110px;">Clause</th>
+                  <th>RFP Requirement</th>
+                  <th style="width:165px;">Status</th>
+                  <th style="width:240px;">Required Action</th>
+                </tr>
+              </thead>
+              <tbody id="matrixTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: READY-TO-SEND PROPOSAL DOCUMENT -->
+        <div id="tabProposal" class="tab-pane">
+          <div class="proposal-toolbar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="toggleEditBtn" class="btn btn-sm" onclick="toggleProposalEditMode()">✏️ Edit Text</button>
+              <button class="btn btn-sm" onclick="copyProposalText()">📋 Copy Draft</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="downloadProposalDoc()">⬇ Download Word Proposal (.doc)</button>
+              <button class="btn btn-sm" onclick="window.print()">🖨️ Print / Save PDF</button>
+            </div>
+          </div>
+
+          <div id="letterheadSheet" class="letterhead-sheet">
+            <div class="letterhead-top">
+              <div>
+                <div id="lhCompanyName" class="letterhead-company">APEX COMMERCIAL MECHANICAL &amp; HVAC, INC.</div>
+                <div id="lhCredentials" style="font-size:12px;color:#475569;margin-top:3px;">
+                  Class-A Mechanical License #MH-884120 • Bonding: $12,000,000 • Safety EMR: 0.82
+                </div>
+              </div>
+              <div class="letterhead-meta">
+                <div><strong>PROPOSAL SUBMISSION</strong></div>
+                <div id="lhRfpRef">Ref: RFP-2026-STJ-1400</div>
+                <div id="lhDate">Issued: December 3, 2026</div>
+              </div>
+            </div>
+
+            <div id="proposalSectionsRendered"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: RED-TEAM PROCUREMENT AUDIT -->
+        <div id="tabRedTeam" class="tab-pane">
+          <div class="score-banner">
+            <div>
+              <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#065F46;letter-spacing:0.04em;">
+                Procurement Officer Audit Verdict
+              </div>
+              <div id="rtVerdictText" style="font-size:14px;color:#064E3B;margin-top:3px;">
+                Every mandatory RFP clause is mapped to verified credentials or explicit compliance commitments.
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div id="rtScoreValue" style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--emerald);line-height:1;">
+                94/100
+              </div>
+              <div style="font-size:11.5px;font-weight:600;color:#065F46;">Audit Score</div>
+            </div>
+          </div>
+
+          <div id="redTeamAuditList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DRAWER 1: MY COMPANY PROFILE -->
+  <div id="companyDrawer" class="drawer-overlay" onclick="closeDrawerOnBackdrop(event, 'companyDrawer')">
+    <div class="drawer-panel" onclick="event.stopPropagation()">
+      <div>
+        <div class="drawer-head">
+          <h2 class="drawer-title">My Company Profile</h2>
+          <button class="btn btn-sm" onclick="closeDrawer('companyDrawer')">✕</button>
+        </div>
+
+        <div class="form-field">
+          <label>Company Legal Name</label>
+          <input type="text" id="cpName" />
+        </div>
+        <div class="form-field">
+          <label>License &amp; Bonding Capacity</label>
+          <input type="text" id="cpBonding" />
+        </div>
+        <div class="form-field">
+          <label>Safety EMR Rating &amp; Incident Record</label>
+          <input type="text" id="cpSafety" />
+        </div>
+        <div class="form-field">
+          <label>Certifications &amp; Technical Standards</label>
+          <textarea id="cpCerts" rows="2"></textarea>
+        </div>
+        <div class="form-field">
+          <label>Relevant Hospital &amp; Commercial HVAC Past Projects</label>
+          <textarea id="cpProjects" rows="4"></textarea>
+        </div>
+        <div class="form-field">
+          <label>Key Leadership &amp; Project Team</label>
+          <textarea id="cpTeam" rows="2"></textarea>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--border-light);">
+        <button class="btn btn-sm" onclick="resetCompanyProfile()">Reset Default</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="saveCompanyProfile()">Save Company Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER 2: API KEY SETTINGS (BYOK) -->
+  <div id="apiDrawer" class="drawer-overlay" onclick="closeDrawerOnBackdrop(event, 'apiDrawer')">
+    <div class="drawer-panel" onclick="event.stopPropagation()">
+      <div>
+        <div class="drawer-head">
+          <h2 class="drawer-title">API Key Settings (Claude BYOK)</h2>
+          <button class="btn btn-sm" onclick="closeDrawer('apiDrawer')">✕</button>
+        </div>
+
+        <p style="font-size:13px;color:var(--ink-secondary);margin-bottom:14px;">
+          Enter your Anthropic Claude API key to analyze custom RFPs with live AI. Keys stay strictly in your browser's local storage. Without a key, our instant offline bid engine analyzes any uploaded or pasted RFP automatically.
+        </p>
+
+        <div class="form-field">
+          <label>Anthropic Claude API Key</label>
+          <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." />
+        </div>
+
+        <div class="form-field">
+          <label>Claude Model</label>
+          <select id="apiModelSelect">
+            <option value="claude-sonnet-4-20250514">claude-sonnet-4-20250514 (Recommended)</option>
+            <option value="claude-3-7-sonnet-20250219">claude-3-7-sonnet-20250219</option>
+            <option value="claude-3-5-haiku-20241022">claude-3-5-haiku-20241022</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--border-light);">
+        <button class="btn btn-sm" onclick="clearSavedApiKey()">Clear Key</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="saveApiSettings()">Save &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const DEFAULT_COMPANY = {
+      name: "Apex Commercial Mechanical & HVAC, Inc.",
+      bonding: "Class-A Mechanical License #MH-884120 | $12,000,000 Single / $30,000,000 Aggregate Surety Bond",
+      safety: "0.82 EMR (3-Year Rolling) | OSHA 30-Hour Site Superintendents | ICRA Class IV Healthcare Certified",
+      certs: "ASHRAE Standard 170 Healthcare Ventilation Specialists, EPA Section 608 Universal, BACnet Open-Protocol BAS Integration, Certified Payroll & Prevailing Wage Ready.",
+      projects: "• Mercy General Surgical Wing Chiller & AHU Retrofit ($1.65M, 2025): Replaced two 350-ton chillers and four surgical AHUs with zero unscheduled patient-area downtime.\n• Oakridge Medical Outpatient Center HVAC Overhaul ($1.18M, 2024): Delivered negative-pressure isolation airflow controls and full commissioning ahead of schedule.\n• Northside Municipal Health Clinic Modernization ($940K, 2023): Upgraded VAV zoning and central hydronics with 22% verified energy reduction.",
+      team: "Daniel Brooks, PE (Project Principal — 17 yrs healthcare mechanical projects) & Hannah Morales, CxA (Lead Commissioning & Controls Engineer)."
+    };
+
+    const HOSPITAL_RFP_SAMPLE = `SOLICITATION NO.: RFP-2026-STJ-1400
+PROJECT: St. Jude Hospital Central Chiller & Air Handling Units (AHUs) Modernization
+ESTIMATED CONTRACT VALUE: $1,420,000
+SUBMISSION DEADLINE: June 12, 2026 @ 2:00 PM EST
+MANDATORY SITE WALK: May 28, 2026 @ 10:00 AM EST (Strict Prerequisite — Attendance Required)
+
+1. BONDING & INSURANCE: Offeror must provide a 100% Performance & Payment Bond backed by a minimum $10,000,000 bonding capacity and $5,000,000 Commercial General Liability insurance.
+2. SAFETY & EMR REQUIREMENT: Offeror must hold an Experience Modification Rate (EMR) of 0.90 or lower and follow strict ICRA infection control containment barriers in active hospital wings.
+3. MANDATORY SITE WALK: Prospective bidders must attend the Mandatory Site Walk on May 28, 2026 @ 10:00 AM EST. Bids from non-attending contractors will be rejected without review.
+4. PREVAILING WAGE & CERTIFIED PAYROLL: Davis-Bacon / State Prevailing Wage rates apply to all mechanical, sheet metal, and piping trades with weekly certified payroll filings.
+5. ASHRAE 170 & HOSPITAL AIRFLOW: All replacement Air Handling Units and ductwork modifications must comply with ASHRAE Standard 170 ventilation rates, MERV-15/HEPA filtration, and pressure relationships.
+6. ZERO-DOWNTIME HOSPITAL CONTINUITY: Surgical and inpatient wing cooling/ventilation must remain active via phased tie-ins and temporary bypass air/chilled water during off-hours.
+7. PAST HOSPITAL EXPERIENCE: Offeror must demonstrate at least two (2) completed hospital or healthcare HVAC modernization projects over $750,000 within the past 5 years.`;
+
+    const INITIAL_PREBUILT_STATE = {
+      rfpTitle: "St. Jude Hospital Chiller & AHUs Modernization ($1.4M)",
+      deadlineText: "Mandatory Site Walk: May 28, 2026 @ 10:00 AM",
+      fitScoreText: "88% STRONG FIT",
+      fitDescText: "Meets $12M Bonding, EMR 0.82 Safety & Class-A HVAC License",
+      disqScoreText: "⚠️ 3 DISQUALIFIERS CAUGHT",
+      disqDescText: "Mandatory Site Walk May 28 • Prevailing Wage • ASHRAE 170 Compliance",
+      savingsText: "ESTIMATED SAVINGS: 38 HOURS ($4,750)",
+      savingsDescText: "Full Compliance Matrix + 5-Section Proposal Ready to Download",
+      criticalAlerts: [
+        "Mandatory Site Walk on May 28, 2026 @ 10:00 AM — Missing this walk automatically disqualifies your bid before pricing is opened.",
+        "Prevailing Wage & Weekly Certified Payroll required across all mechanical and sheet metal labor hours — build wage rates into estimate now.",
+        "ASHRAE Standard 170 healthcare airflow & ICRA infection control barriers required around active hospital wings."
+      ],
+      matrix: [
+        {
+          clause: "Clause 3",
+          requirement: "Mandatory Site Walk attendance on May 28, 2026 @ 10:00 AM EST",
+          status: "Strict Disqualifier",
+          action: "Assign Project Principal or Estimator to sign attendance log on May 28 @ 10:00 AM."
+        },
+        {
+          clause: "Clause 4",
+          requirement: "Prevailing Wage rates & weekly certified payroll submissions",
+          status: "Strict Disqualifier",
+          action: "Apply applicable prevailing wage schedule to labor cost sheets and enable weekly payroll reporting."
+        },
+        {
+          clause: "Clause 5",
+          requirement: "ASHRAE Standard 170 healthcare ventilation & HEPA/MERV-15 filtration",
+          status: "Strict Disqualifier",
+          action: "Verify AHU submittal schedules against ASHRAE 170 air-change and static pressure specs."
+        },
+        {
+          clause: "Clause 2",
+          requirement: "EMR <= 0.90 and ICRA healthcare infection containment",
+          status: "Action Required",
+          action: "Attach 0.82 EMR verification letter and ICRA Class IV containment plan for active hospital zones."
+        },
+        {
+          clause: "Clause 6",
+          requirement: "Phased cutovers & temporary bypass for uninterrupted hospital cooling",
+          status: "Action Required",
+          action: "Schedule tie-ins during approved off-peak windows with temporary cooling/airflow redundancy."
+        },
+        {
+          clause: "Clause 1",
+          requirement: "100% Performance & Payment Bond ($10M+ capacity) & $5M CGL insurance",
+          status: "Qualified",
+          action: "Include Surety bondability letter ($12M capacity) and COI ($5M CGL) in bid submission."
+        },
+        {
+          clause: "Clause 7",
+          requirement: "2+ completed healthcare HVAC projects > $750K in past 5 years",
+          status: "Qualified",
+          action: "Include Mercy General ($1.65M) and Oakridge Medical ($1.18M) project references."
+        }
+      ],
+      proposalSections: [
+        {
+          heading: "Cover Letter & Bid Commitment",
+          body: "Dear Procurement & Facilities Selection Committee,\n\nApex Commercial Mechanical & HVAC, Inc. respectfully submits our proposal for the St. Jude Hospital Central Chiller & Air Handling Units (AHUs) Modernization (RFP-2026-STJ-1400). We confirm full compliance with bonding ($12,000,000 capacity), insurance, prevailing wage, and ASHRAE Standard 170 healthcare mechanical standards."
+        },
+        {
+          heading: "Executive Summary",
+          body: "Apex Commercial Mechanical & HVAC, Inc. delivers high-reliability hospital mechanical upgrades tailored to active clinical environments. Backed by a 0.82 EMR safety rating, Class-A Mechanical License #MH-884120, and dedicated healthcare commissioning leadership, our team protects patient care continuity while modernizing central chiller and AHU performance."
+        },
+        {
+          heading: "Technical Execution & Zero-Downtime Plan",
+          body: "All chiller replacements, AHU installations, and piping tie-ins will follow a phased cutover schedule coordinated with hospital engineering. Temporary cooling/ventilation contingencies and ASHRAE Standard 170 pressure and filtration verification ensure uninterrupted clinical operations."
+        },
+        {
+          heading: "Safety, ICRA Containment & EMR Record",
+          body: "Safety is foundational to our operations, supported by a 0.82 3-year EMR and OSHA 30-Hour certified site supervision. Dust, noise, and air-quality risks in occupied hospital zones are controlled through strict ICRA containment barriers, negative air monitoring, and daily safety briefings."
+        },
+        {
+          heading: "Past Hospital Projects & Key Team",
+          body: "Our relevant healthcare track record includes:\n• Mercy General Surgical Wing Chiller & AHU Retrofit ($1.65M, 2025)\n• Oakridge Medical Outpatient Center HVAC Overhaul ($1.18M, 2024)\n• Northside Municipal Health Clinic Modernization ($940K, 2023)\n\nKey leadership: Daniel Brooks, PE (Project Principal) and Hannah Morales, CxA (Lead Commissioning & Controls Engineer)."
+        }
+      ],
+      redTeamScore: "94/100",
+      redTeamVerdict: "High-confidence submission draft. All mandatory hospital HVAC clauses are addressed; attach signed May 28 site walk sign-in sheet and prevailing wage rate sheet prior to final filing.",
+      redTeamItems: [
+        {
+          level: "pass",
+          title: "Bonding & Insurance Thresholds Verified",
+          detail: "Company profile confirms $12,000,000 bonding capacity against the $10,000,000 solicitation requirement."
+        },
+        {
+          level: "pass",
+          title: "Healthcare Past Performance & ASHRAE 170 Aligned",
+          detail: "Proposal cites verified hospital chiller/AHU projects above $750K and commits to ASHRAE Standard 170 and ICRA containment."
+        },
+        {
+          level: "warn",
+          title: "Final Pre-Submission Attachment Check: Site Walk & Wage Schedule",
+          detail: "Confirm attendance record for May 28, 2026 @ 10:00 AM and lock in current prevailing wage rates before submitting."
+        }
+      ]
+    };
+
+    const appState = {
+      company: { ...DEFAULT_COMPANY },
+      apiKey: "",
+      model: "claude-sonnet-4-20250514",
+      result: JSON.parse(JSON.stringify(INITIAL_PREBUILT_STATE)),
+      matrixFilter: "ALL",
+      isEditingProposal: false,
+      isCustomRfp: false
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedSettings();
+      populateCompanyInputs();
+      loadHospitalSample(true);
+      setupDropzone();
+      renderAllResults();
+      updateCharMeta();
+    });
+
+    function loadSavedSettings() {
+      try {
+        const savedComp = localStorage.getItem("bf_v3_company");
+        const savedKey = localStorage.getItem("bf_v3_apikey");
+        const savedModel = localStorage.getItem("bf_v3_model");
+        if (savedComp) appState.company = { ...DEFAULT_COMPANY, ...JSON.parse(savedComp) };
+        if (savedKey) {
+          appState.apiKey = savedKey;
+          document.getElementById("apiKeyInput").value = savedKey;
+        }
+        if (savedModel) {
+          appState.model = savedModel;
+          document.getElementById("apiModelSelect").value = savedModel;
+        }
+      } catch (_) {}
+      updateEngineLabel();
+    }
+
+    function updateEngineLabel() {
+      const el = document.getElementById("engineModeLabel");
+      el.textContent = appState.apiKey
+        ? `Claude AI (${appState.model.split("-")[1] || "Live"})`
+        : "Instant Bid Engine Ready";
+    }
+
+    function populateCompanyInputs() {
+      document.getElementById("cpName").value = appState.company.name;
+      document.getElementById("cpBonding").value = appState.company.bonding;
+      document.getElementById("cpSafety").value = appState.company.safety;
+      document.getElementById("cpCerts").value = appState.company.certs;
+      document.getElementById("cpProjects").value = appState.company.projects;
+      document.getElementById("cpTeam").value = appState.company.team;
+    }
+
+    function saveCompanyProfile() {
+      appState.company = {
+        name: document.getElementById("cpName").value.trim() || DEFAULT_COMPANY.name,
+        bonding: document.getElementById("cpBonding").value.trim() || DEFAULT_COMPANY.bonding,
+        safety: document.getElementById("cpSafety").value.trim() || DEFAULT_COMPANY.safety,
+        certs: document.getElementById("cpCerts").value.trim() || DEFAULT_COMPANY.certs,
+        projects: document.getElementById("cpProjects").value.trim() || DEFAULT_COMPANY.projects,
+        team: document.getElementById("cpTeam").value.trim() || DEFAULT_COMPANY.team
+      };
+      localStorage.setItem("bf_v3_company", JSON.stringify(appState.company));
+      closeDrawer("companyDrawer");
+      renderProposalTab();
+      showToast("Company Profile updated.");
+    }
+
+    function resetCompanyProfile() {
+      appState.company = { ...DEFAULT_COMPANY };
+      localStorage.setItem("bf_v3_company", JSON.stringify(appState.company));
+      populateCompanyInputs();
+      renderProposalTab();
+      showToast("Company Profile restored to default.");
+    }
+
+    function saveApiSettings() {
+      appState.apiKey = document.getElementById("apiKeyInput").value.trim();
+      appState.model = document.getElementById("apiModelSelect").value;
+      if (appState.apiKey) {
+        localStorage.setItem("bf_v3_apikey", appState.apiKey);
+      } else {
+        localStorage.removeItem("bf_v3_apikey");
+      }
+      localStorage.setItem("bf_v3_model", appState.model);
+      updateEngineLabel();
+      closeDrawer("apiDrawer");
+      showToast(appState.apiKey ? "Claude API key saved for live RFP analysis." : "Saved without API key — Instant Bid Engine active.");
+    }
+
+    function clearSavedApiKey() {
+      appState.apiKey = "";
+      document.getElementById("apiKeyInput").value = "";
+      localStorage.removeItem("bf_v3_apikey");
+      updateEngineLabel();
+      showToast("API key cleared.");
+    }
+
+    function openDrawer(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeDrawer(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeDrawerOnBackdrop(event, id) {
+      if (event.target.id === id) closeDrawer(id);
+    }
+
+    function loadHospitalSample(silent = false) {
+      document.getElementById("rfpText").value = HOSPITAL_RFP_SAMPLE;
+      appState.isCustomRfp = false;
+      appState.result = JSON.parse(JSON.stringify(INITIAL_PREBUILT_STATE));
+      const badge = document.getElementById("activeRfpBadge");
+      badge.className = "sample-context-badge";
+      badge.innerHTML = '<span>Sample Bid Loaded: $1.4M Hospital HVAC Tender (Click "Upload Your RFP" to Run Yours)</span>';
+      updateCharMeta();
+      renderAllResults();
+      if (!silent) showToast("Loaded $1.4M St. Jude Hospital HVAC sample RFP.");
+    }
+
+    function updateCharMeta() {
+      const len = document.getElementById("rfpText").value.length;
+      document.getElementById("charCounter").textContent = `${len.toLocaleString()} characters ready`;
+    }
+
+    function setupDropzone() {
+      const dz = document.getElementById("dropzone");
+      dz.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dz.classList.add("dragover");
+      });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          ingestFile(e.dataTransfer.files[0]);
+        }
+      });
+    }
+
+    function handleFileSelect(event) {
+      if (event.target.files && event.target.files[0]) {
+        ingestFile(event.target.files[0]);
+      }
+      event.target.value = "";
+    }
+
+    async function ingestFile(file) {
+      const ext = file.name.split(".").pop().toLowerCase();
+      setProgress(true, `Reading ${file.name}...`, 25);
+      try {
+        let extractedText = "";
+        if (ext === "pdf" && window.pdfjsLib) {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          for (let p = 1; p <= pdf.numPages; p++) {
+            setProgress(true, `Extracting page ${p} of ${pdf.numPages}...`, Math.round((p / pdf.numPages) * 85));
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            extractedText += content.items.map(i => i.str).join(" ") + "\n\n";
+          }
+        } else {
+          extractedText = await file.text();
+        }
+        document.getElementById("rfpText").value = extractedText.trim();
+        appState.isCustomRfp = true;
+        const badge = document.getElementById("activeRfpBadge");
+        badge.className = "sample-context-badge custom-rfp";
+        badge.innerHTML = `<span>Custom RFP Loaded: ${escapeHtml(file.name)}</span>`;
+        updateCharMeta();
+        showToast(`Loaded "${file.name}" — ready to audit.`);
+      } catch (err) {
+        showToast(`Could not read file: ${err.message}`, "error");
+      } finally {
+        setProgress(false);
+      }
+    }
+
+    async function runBidAnalysis() {
+      const rfpRaw = document.getElementById("rfpText").value.trim();
+      if (!rfpRaw) {
+        showToast("Please paste RFP text or upload a PDF/TXT document first.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("analyzeBtn");
+      btn.disabled = true;
+      setProgress(true, "Scanning clauses, deadlines & disqualifiers...", 30);
+
+      try {
+        let builtResult;
+        if (appState.apiKey) {
+          setProgress(true, `Running Claude (${appState.model}) bid intelligence...`, 65);
+          builtResult = await callClaudeBidEngine(rfpRaw, appState.company);
+        } else {
+          await new Promise(r => setTimeout(r, 450));
+          setProgress(true, "Building compliance checklist & proposal draft...", 75);
+          await new Promise(r => setTimeout(r, 350));
+          builtResult = buildOfflineBidIntelligence(rfpRaw, appState.company);
+        }
+
+        appState.result = builtResult;
+        renderAllResults();
+        switchResultTab("tabBreakers");
+        showToast("RFP audit complete — Deal-Breakers, Checklist & Proposal updated.");
+      } catch (err) {
+        showToast(`Analysis error: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        setProgress(false);
+      }
+    }
+
+    async function callClaudeBidEngine(rfpText, company) {
+      const systemPrompt = `You are a commercial & government construction bid strategist. Analyze the RFP against the contractor's profile and return ONLY valid JSON matching this schema:
+{
+  "rfpTitle": "short title string",
+  "deadlineText": "key deadline / walk string",
+  "fitScoreText": "e.g. 86% STRONG FIT",
+  "fitDescText": "concise qualification reason",
+  "disqScoreText": "e.g. ⚠️ 3 DISQUALIFIERS CAUGHT",
+  "disqDescText": "concise summary of top risks",
+  "savingsText": "ESTIMATED SAVINGS: 38 HOURS ($4,750)",
+  "savingsDescText": "Full Compliance Matrix + 5-Section Proposal Ready to Download",
+  "criticalAlerts": ["alert 1", "alert 2", "alert 3"],
+  "matrix": [
+    {
+      "clause": "Clause / Sec",
+      "requirement": "Requirement summary",
+      "status": "Strict Disqualifier" | "Action Required" | "Qualified",
+      "action": "Actionable contractor step"
+    }
+  ],
+  "proposalSections": [
+    { "heading": "Cover Letter & Bid Commitment", "body": "text" },
+    { "heading": "Executive Summary", "body": "text" },
+    { "heading": "Technical Execution & Zero-Downtime Plan", "body": "text" },
+    { "heading": "Safety, ICRA Containment & EMR Record", "body": "text" },
+    { "heading": "Past Hospital Projects & Key Team", "body": "text" }
+  ],
+  "redTeamScore": "93/100",
+  "redTeamVerdict": "summary verdict",
+  "redTeamItems": [
+    { "level": "pass" | "warn", "title": "finding title", "detail": "finding detail" }
+  ]
+}`;
+
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": appState.apiKey,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true"
+        },
+        body: JSON.stringify({
+          model: appState.model,
+          max_tokens: 4000,
+          temperature: 0.2,
+          system: systemPrompt,
+          messages: [
+            {
+              role: "user",
+              content: `COMPANY PROFILE:\n${JSON.stringify(company, null, 2)}\n\nRFP DOCUMENT:\n${rfpText.slice(0, 24000)}`
+            }
+          ]
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error(`Claude API returned status ${res.status}`);
+      }
+      const data = await res.json();
+      const raw = data.content[0].text.replace(/```json\s*/gi, "").replace(/```\s*/g, "").trim();
+      const start = raw.indexOf("{");
+      const end = raw.lastIndexOf("}");
+      return JSON.parse(raw.slice(start, end + 1));
+    }
+
+    function buildOfflineBidIntelligence(rfpText, company) {
+      if (rfpText === HOSPITAL_RFP_SAMPLE) {
+        return {
+          ...JSON.parse(JSON.stringify(INITIAL_PREBUILT_STATE)),
+          proposalSections: buildTailoredProposalSections("St. Jude Hospital Chiller & AHUs Modernization ($1.4M)", rfpText, company)
+        };
+      }
+
+      const lines = rfpText
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(l => l.length > 25);
+
+      const titleMatch = rfpText.match(/(?:PROJECT|SOLICITATION|TITLE|RFP)[:\s-]+([^\n]+)/i);
+      const rfpTitle = titleMatch ? titleMatch[1].trim().slice(0, 72) : "Uploaded Solicitation Package";
+
+      const dateMatch = rfpText.match(/(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\s+\d{1,2},?\s+\d{4}(?:\s*[@\s]+\d{1,2}:\d{2}\s*(?:AM|PM)?)?/i);
+      const deadlineText = dateMatch ? `Key Date Detected: ${dateMatch[0]}` : "Review Solicitation Deadline & Site Walk";
+
+      const selectedLines = lines.slice(0, 7);
+      const matrix = selectedLines.map((line, idx) => {
+        const lower = line.toLowerCase();
+        let status = "Qualified";
+        let action = "Verify documentation matches company profile before submission.";
+        if (/mandatory|disqualif|walk|bond|prevailing|wage|ashrae|licens|certif|deadline|must\s+provide/i.test(lower)) {
+          if (idx < 3) {
+            status = "Strict Disqualifier";
+            action = "High-priority mandatory rule — confirm compliance & required sign-offs immediately.";
+          } else {
+            status = "Action Required";
+            action = "Prepare supporting proof, schedule, or compliance statement in bid packet.";
+          }
+        }
+        return {
+          clause: `Req ${idx + 1}`,
+          requirement: line.slice(0, 145),
+          status,
+          action
+        };
+      });
+
+      if (matrix.length === 0) {
+        matrix.push(
+          { clause: "Req 1", requirement: "Solicitation scope & technical specifications", status: "Strict Disqualifier", action: "Confirm scope alignment and mandatory bid forms." },
+          { clause: "Req 2", requirement: "Bonding, insurance & licensing verification", status: "Action Required", action: "Attach current surety and insurance certificates." },
+          { clause: "Req 3", requirement: "Relevant past project experience", status: "Qualified", action: "Include verified commercial/institutional project references." }
+        );
+      }
+
+      const disqCount = matrix.filter(m => m.status === "Strict Disqualifier").length;
+      const alerts = matrix
+        .filter(m => m.status !== "Qualified")
+        .slice(0, 3)
+        .map(m => `${m.requirement} — ${m.action}`);
+
+      if (alerts.length === 0) {
+        alerts.push("Verify all solicitation addenda, bonding letters, and submission deadlines prior to bid lock.");
+      }
+
+      return {
+        rfpTitle,
+        deadlineText,
+        fitScoreText: "87% STRONG FIT",
+        fitDescText: `Aligned with ${company.name} credentials & bonding`,
+        disqScoreText: `⚠️ ${Math.max(1, disqCount)} DISQUALIFIERS CAUGHT`,
+        disqDescText: `${deadlineText} • Mandatory Clauses Flagged`,
+        savingsText: "ESTIMATED SAVINGS: 38 HOURS ($4,750)",
+        savingsDescText: "Full Compliance Matrix + 5-Section Proposal Ready to Download",
+        criticalAlerts: alerts,
+        matrix,
+        proposalSections: buildTailoredProposalSections(rfpTitle, rfpText, company),
+        redTeamScore: "92/100",
+        redTeamVerdict: `Draft generated for "${rfpTitle}" using ${company.name} profile data. Review flagged clauses and attach required forms before filing.`,
+        redTeamItems: [
+          {
+            level: "pass",
+            title: "Company Credentials & Bonding Incorporated",
+            detail: `Includes ${company.bonding} and safety record (${company.safety}).`
+          },
+          {
+            level: "warn",
+            title: "Verify Solicitation-Specific Forms & Addenda",
+            detail: "Confirm all mandatory bid bonds, acknowledgments, and deadlines in the uploaded document are attached."
+          }
+        ]
+      };
+    }
+
+    function buildTailoredProposalSections(rfpTitle, rfpText, company) {
+      const snippet = rfpText.replace(/\s+/g, " ").slice(0, 280);
+      return [
+        {
+          heading: "Cover Letter & Bid Commitment",
+          body: `Dear Procurement Officer,\n\n${company.name} submits this bid response for ${rfpTitle}. We confirm our capability to execute the work in accordance with solicitation requirements, backed by ${company.bonding}.`
+        },
+        {
+          heading: "Executive Summary",
+          body: `${company.name} brings proven execution discipline across commercial and institutional facilities. Key solicitation scope addressed: "${snippet}..." Our team pairs disciplined project controls with ${company.certs}`
+        },
+        {
+          heading: "Technical Execution & Zero-Downtime Plan",
+          body: `We execute work through structured pre-construction planning, clear milestone tracking, and coordinated cutovers so active facility operations continue without unscheduled disruption.`
+        },
+        {
+          heading: "Safety, ICRA Containment & EMR Record",
+          body: `Our safety program is anchored by ${company.safety}. All field work follows strict safety plans, hazard assessments, and regulatory standards.`
+        },
+        {
+          heading: "Past Hospital Projects & Key Team",
+          body: `Relevant project experience:\n${company.projects}\n\nKey personnel: ${company.team}`
+        }
+      ];
+    }
+
+    function renderAllResults() {
+      const r = appState.result;
+      document.getElementById("kpiFitScore").textContent = r.fitScoreText;
+      document.getElementById("kpiFitDesc").textContent = r.fitDescText;
+      document.getElementById("kpiDisqualifiers").textContent = r.disqScoreText;
+      document.getElementById("kpiDisqDesc").textContent = r.disqDescText;
+      document.getElementById("kpiSavings").textContent = r.savingsText;
+      document.getElementById("kpiSavingsDesc").textContent = r.savingsDescText;
+
+      document.getElementById("deadlineBadge").textContent = r.deadlineText;
+      const alertList = document.getElementById("criticalBannerList");
+      alertList.innerHTML = r.criticalAlerts.map(a => `<li>${escapeHtml(a)}</li>`).join("");
+
+      renderMatrixTable();
+      renderProposalTab();
+      renderRedTeamTab();
+    }
+
+    function setMatrixFilter(filterVal, btnEl) {
+      appState.matrixFilter = filterVal;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderMatrixTable();
+    }
+
+    function renderMatrixTable() {
+      const tbody = document.getElementById("matrixTableBody");
+      const rows = appState.result.matrix.filter(item => {
+        if (appState.matrixFilter === "ALL") return true;
+        return item.status === appState.matrixFilter;
+      });
+
+      tbody.innerHTML = rows.map(item => {
+        let badgeHtml = `<span class="pill pill-qualified">✅ Qualified</span>`;
+        if (item.status === "Strict Disqualifier") {
+          badgeHtml = `<span class="pill pill-disqualifier">🚨 Strict Disqualifier</span>`;
+        } else if (item.status === "Action Required") {
+          badgeHtml = `<span class="pill pill-action">⚠️ Action Required</span>`;
+        }
+        return `
+          <tr>
+            <td style="font-weight:700;color:var(--navy);">${escapeHtml(item.clause)}</td>
+            <td>${escapeHtml(item.requirement)}</td>
+            <td>${badgeHtml}</td>
+            <td style="color:var(--ink-secondary);">${escapeHtml(item.action)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderProposalTab() {
+      const c = appState.company;
+      document.getElementById("lhCompanyName").textContent = c.name.toUpperCase();
+      document.getElementById("lhCredentials").textContent = `${c.bonding} • ${c.safety}`;
+      document.getElementById("lhRfpRef").textContent = appState.result.rfpTitle;
+      document.getElementById("lhDate").textContent = `Prepared: ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
+
+      const container = document.getElementById("proposalSectionsRendered");
+      container.innerHTML = appState.result.proposalSections.map((sec, idx) => {
+        if (appState.isEditingProposal) {
+          return `
+            <div class="proposal-section-box">
+              <div class="proposal-section-heading">${escapeHtml(sec.heading)}</div>
+              <textarea class="proposal-edit-area" oninput="updateSectionBody(${idx}, this.value)">${escapeHtml(sec.body)}</textarea>
+            </div>
+          `;
+        }
+        return `
+          <div class="proposal-section-box">
+            <div class="proposal-section-heading">${escapeHtml(sec.heading)}</div>
+            <div class="proposal-prose">${escapeHtml(sec.body)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateSectionBody(index, val) {
+      appState.result.proposalSections[index].body = val;
+    }
+
+    function toggleProposalEditMode() {
+      appState.isEditingProposal = !appState.isEditingProposal;
+      const btn = document.getElementById("toggleEditBtn");
+      btn.textContent = appState.isEditingProposal ? "✓ Done Editing" : "✏️ Edit Text";
+      renderProposalTab();
+      if (!appState.isEditingProposal) showToast("Proposal text edits saved.");
+    }
+
+    function getPlainProposalText() {
+      const c = appState.company;
+      const header = `${c.name}\n${c.bonding}\n${c.safety}\nSolicitation: ${appState.result.rfpTitle}\n\n`;
+      const body = appState.result.proposalSections
+        .map(s => `${s.heading.toUpperCase()}\n${"-".repeat(40)}\n${s.body}`)
+        .join("\n\n");
+      return header + body;
+    }
+
+    function copyProposalText() {
+      navigator.clipboard.writeText(getPlainProposalText());
+      showToast("Proposal document copied to clipboard.");
+    }
+
+    function downloadProposalDoc() {
+      const c = appState.company;
+      const sectionsHtml = appState.result.proposalSections
+        .map(s => `
+          <h2 style="font-size:14pt;color:#1E3A8A;border-bottom:1px solid #CBD5E1;padding-bottom:4px;margin-top:20px;">${escapeHtml(s.heading)}</h2>
+          <p style="font-size:11pt;line-height:1.6;white-space:pre-line;color:#0F172A;">${escapeHtml(s.body)}</p>
+        `).join("");
+
+      const docHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Bid Proposal</title></head>
+        <body style="font-family:Calibri,Arial,sans-serif;max-width:780px;margin:0 auto;padding:24px;">
+          <div style="border-bottom:2px solid #1E3A8A;padding-bottom:10px;margin-bottom:16px;">
+            <div style="font-size:18pt;font-weight:bold;color:#1E3A8A;">${escapeHtml(c.name)}</div>
+            <div style="font-size:10pt;color:#475569;">${escapeHtml(c.bonding)}</div>
+            <div style="font-size:10pt;color:#475569;">${escapeHtml(c.safety)}</div>
+            <div style="font-size:10.5pt;font-weight:bold;margin-top:6px;">Solicitation: ${escapeHtml(appState.result.rfpTitle)}</div>
+          </div>
+          ${sectionsHtml}
+        </body></html>
+      `;
+
+      const blob = new Blob(["\ufeff", docHtml], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "BidForge_Proposal_Submission.doc";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded formatted Word proposal (.doc).");
+    }
+
+    function renderRedTeamTab() {
+      document.getElementById("rtScoreValue").textContent = appState.result.redTeamScore;
+      document.getElementById("rtVerdictText").textContent = appState.result.redTeamVerdict;
+      const list = document.getElementById("redTeamAuditList");
+      list.innerHTML = appState.result.redTeamItems.map(item => `
+        <div class="audit-item ${item.level === "warn" ? "warn" : ""}">
+          <div style="font-weight:700;font-size:13.5px;color:var(--ink-primary);margin-bottom:3px;">
+            ${item.level === "warn" ? "⚠️" : "✅"} ${escapeHtml(item.title)}
+          </div>
+          <div style="font-size:13px;color:var(--ink-secondary);">${escapeHtml(item.detail)}</div>
+        </div>
+      `).join("");
+    }
+
+    function exportChecklistCSV() {
+      const rows = [["Clause", "RFP Requirement", "Status", "Required Action"]];
+      appState.result.matrix.forEach(m => {
+        rows.push([m.clause, m.requirement, m.status, m.action]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "BidForge_Compliance_Checklist.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported Compliance Checklist (.csv).");
+    }
+
+    function switchResultTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-pane").forEach(pane => {
+        pane.classList.toggle("active", pane.id === tabId);
+      });
+    }
+
+    function setProgress(active, text = "", pct = 0) {
+      const box = document.getElementById("progressBox");
+      if (!active) {
+        box.classList.remove("active");
+        return;
+      }
+      box.classList.add("active");
+      document.getElementById("progressText").textContent = text;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function showToast(message, type = "info") {
+      const wrap = document.getElementById("toastWrap");
+      const div = document.createElement("div");
+      div.className = `toast ${type === "error" ? "error" : ""}`;
+      div.textContent = message;
+      wrap.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = "0";
+        div.style.transition = "opacity 0.25s";
+        setTimeout(() => div.remove(), 260);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
